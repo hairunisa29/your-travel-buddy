@@ -5,7 +5,8 @@ import Card from "./components/Card";
 import Hero from "./assets/hero.svg";
 
 function App() {
-  const [query, setQuery] = useState("");
+  // To do: Create state query
+
   const [countries, setCountries] = useState([]);
   const [suggestion, setSuggestion] = useState({
     country: "",
@@ -19,7 +20,8 @@ function App() {
         import.meta.env.VITE_API_COUNTRY_URL
       }/name/${query}?fields=name,capital,flags`
     );
-    setCountries(result.data);
+    // to do: set countries data
+
     setSuggestion(null);
   };
 
@@ -47,7 +49,6 @@ function App() {
                       }`,
             },
           ],
-          max_tokens: 200,
         },
         {
           headers: {
@@ -84,8 +85,6 @@ function App() {
         <input
           type="text"
           id="Search"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
           className="mt-0.5 w-full rounded-full border-gray-300 px-10 py-4 shadow-sm text-sm md:text-xl focus:outline-0"
         />
 
@@ -115,39 +114,29 @@ function App() {
 
       {countries.length > 0 && (
         <div className="flex gap-4 mt-12">
-          {countries.map((country, index) => (
-            <Card
-              key={`${index}-${country.name.official}`}
-              name={country.name.official}
-              img={country.flags.png}
-              onClick={() =>
-                clickCountry(country.name.official, country.capital?.[0] || "")
-              }
-            />
-          ))}
+          <Card />
         </div>
       )}
 
       <div>
-        {suggestion &&
-          suggestion.attractions.length > 0 && (
-            <div className="mt-8 bg-white rounded-xl shadow-md p-6 w-full max-w-xl">
-              <h2 className="font-bold text-lg mb-2">
-                Top Attractions in{" "}
-                <span className="text-blue-700">{suggestion.capital}</span> the
-                capital city of{" "}
-                <span className="text-blue-700">{suggestion.country}</span>
-              </h2>
-              <ul className="list-disc pl-5 space-y-2">
-                {suggestion.attractions.map((item, idx) => (
-                  <li key={idx}>
-                    <span className="font-semibold">{item.name}:</span>{" "}
-                    {item.reason}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
+        {suggestion && suggestion.attractions.length > 0 && (
+          <div className="mt-8 bg-white rounded-xl shadow-md p-6 w-full max-w-xl">
+            <h2 className="font-bold text-lg mb-2">
+              Top Attractions in{" "}
+              <span className="text-blue-700">{suggestion.capital}</span> the
+              capital city of{" "}
+              <span className="text-blue-700">{suggestion.country}</span>
+            </h2>
+            <ul className="list-disc pl-5 space-y-2">
+              {suggestion.attractions.map((item, idx) => (
+                <li key={idx}>
+                  <span className="font-semibold">{item.name}:</span>{" "}
+                  {item.reason}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </div>
     </div>
   );
